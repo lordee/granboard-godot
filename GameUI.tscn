@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://b8y2n1j4m8k7p"]
+[gd_scene format=3 uid="uid://b8y2n1j4m8k7p"]
 
 [ext_resource type="Script" path="res://GameUI.cs" id="1_ui"]
 
