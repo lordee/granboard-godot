@@ -89,7 +89,14 @@ public partial class UdpReceiver : Node
                 }
                 else
                 {
-                    NetworkManager.Instance.RpcId(1, nameof(NetworkManager.SendHit), (int)code);
+                    if (Multiplayer.IsServer())
+                    {
+                        NetworkManager.Instance.SendHit((int)code);
+                    }
+                    else
+                    {
+                        NetworkManager.Instance.RpcId(1, nameof(NetworkManager.SendHit), (int)code);
+                    }
                 }
             }
             else

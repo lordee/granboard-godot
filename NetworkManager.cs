@@ -55,7 +55,7 @@ public partial class NetworkManager : Node
         }
     }
 
-    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    [Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     public void SyncHit(int codeInt)
     {
         var code = (GranBoardCodes)codeInt;
