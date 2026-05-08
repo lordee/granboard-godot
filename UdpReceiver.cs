@@ -73,6 +73,12 @@ public partial class UdpReceiver : Node
             {
                 GD.Print($"Received: {code}");
                 
+                if (_matchManager != null && _matchManager.IsFinished())
+                {
+                    GD.Print("Match is finished, ignoring hit.");
+                    return;
+                }
+                
                 // Safety check: Only process local hits if it's our turn 
                 // (or if we are playing solo/locally)
                 if (Multiplayer.MultiplayerPeer != null && _matchManager != null)

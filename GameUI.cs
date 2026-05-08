@@ -139,4 +139,13 @@ public partial class GameUI : Control
             _statusLabel.AddThemeColorOverride("font_color", Colors.Yellow);
         }
     }
+
+    public void SetStatus(string text)
+    {
+        if (_statusLabel != null)
+        {
+            _statusLabel.Text = text;
+            _statusLabel.AddThemeColorOverride("font_color", Colors.White);
+        }
+    }
 }

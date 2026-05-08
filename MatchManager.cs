@@ -20,6 +20,7 @@ public partial class MatchManager : Node
     private int _currentPlayerIdx = 0;
     private int _dartsThrownThisRound = 0;
     private int _roundNumber = 1;
+    private int _scoreThisRound = 0;
     private GameRules _rules;
     private bool _initialized = false;
 
@@ -168,6 +169,11 @@ public partial class MatchManager : Node
         return true; // Fallback
     }
 
+    public bool IsFinished()
+    {
+        return _rules == null && _initialized;
+    }
+
     public void ProcessHit(GranBoardCodes code)
     {
         GD.Print($"MatchManager: Processing hit {code}");
@@ -194,18 +200,37 @@ public partial class MatchManager : Node
         }
 
         var currentPlayer = _players[_currentPlayerIdx];
+        int previousScore = currentPlayer.Score;
         string message;
         
         bool valid = _rules.HandleThrow(currentPlayer, code, out message);
         string dartDisplay = valid ? code.ToString() : "BUST!";
         
+        if (valid)
+        {
+            if (_rules is ZeroOneRules)
+            {
+                _scoreThisRound += (previousScore - currentPlayer.Score);
+            }
+            else // Cricket or others
+            {
+                _scoreThisRound += (currentPlayer.Score - previousScore);
+            }
+        }
+        else
+        {
+            _scoreThisRound = 0; // Reset round score on bust
+        }
+        
         _dartsThrownThisRound++;
-        GD.Print($"MatchManager: Dart {_dartsThrownThisRound}, result: {dartDisplay} ({message})");
+        GD.Print($"MatchManager: Dart {_dartsThrownThisRound}, result: {dartDisplay} ({message}), Round Score: {_scoreThisRound}");
         
         if (GlobalConfig.Instance.CurrentUI != null)
         {
             GlobalConfig.Instance.CurrentUI.SetDartResult(_dartsThrownThisRound, dartDisplay);
             GlobalConfig.Instance.CurrentUI.UpdateScore(currentPlayer.Id, currentPlayer.Score);
+            // I'll update the status label with round score for now
+            GlobalConfig.Instance.CurrentUI.SetStatus($"Round Score: {_scoreThisRound}");
         }
 
         EmitSignal(SignalName.DartThrown, _dartsThrownThisRound, dartDisplay);
@@ -228,6 +253,7 @@ public partial class MatchManager : Node
     private void NextTurn()
     {
         _dartsThrownThisRound = 0;
+        _scoreThisRound = 0;
         _currentPlayerIdx++;
         if (_currentPlayerIdx >= _players.Count)
         {
@@ -239,6 +265,7 @@ public partial class MatchManager : Node
         
         EmitSignal(SignalName.PlayerTurnChanged, _players[_currentPlayerIdx].Id);
         GlobalConfig.Instance.CurrentUI?.SetActivePlayer(_players[_currentPlayerIdx].Id);
+        GlobalConfig.Instance.CurrentUI?.SetStatus(""); // Clear round score for next player
         
         for (int i = 1; i <= 3; i++)
         {

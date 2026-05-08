@@ -64,12 +64,15 @@ public class CricketRules : GameRules
 
     public override void Initialize(List<Player> players)
     {
+        _players = players; // Store for overflow checking
         foreach (var p in players)
         {
             p.Score = 0;
             foreach (var t in _targets) p.CricketHits[t] = 0;
         }
     }
+
+    private List<Player> _players;
 
     public override bool HandleThrow(Player player, GranBoardCodes code, out string message)
     {
@@ -87,8 +90,26 @@ public class CricketRules : GameRules
         int overflow = newHits - 3;
         if (overflow > 0)
         {
-            player.Score += overflow * val;
-            message = code.ToString();
+            // Check if ANY other player has NOT closed this target
+            bool canScore = false;
+            foreach (var p in _players)
+            {
+                if (p != player && p.CricketHits[val] < 3)
+                {
+                    canScore = true;
+                    break;
+                }
+            }
+
+            if (canScore)
+            {
+                player.Score += overflow * val;
+                message = code.ToString() + $" (+{overflow * val})";
+            }
+            else
+            {
+                message = code.ToString() + " (Closed)";
+            }
         }
         else
         {
