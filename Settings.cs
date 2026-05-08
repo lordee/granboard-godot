@@ -10,6 +10,8 @@ public partial class Settings : Control
     private SpinBox _serverPortInput;
     private CheckBox _isHostCheck;
 
+    private Label _authStatusLabel;
+
     public override void _Ready()
     {
         _usernameInput = GetNode<LineEdit>("%UsernameInput");
@@ -18,6 +20,7 @@ public partial class Settings : Control
         _serverIpInput = GetNode<LineEdit>("%ServerIpInput");
         _serverPortInput = GetNode<SpinBox>("%ServerPortInput");
         _isHostCheck = GetNode<CheckBox>("%IsHostCheck");
+        _authStatusLabel = GetNodeOrNull<Label>("%AuthStatusLabel");
 
         // Load current config
         var config = GlobalConfig.Instance;
@@ -30,9 +33,47 @@ public partial class Settings : Control
 
         GetNode<Button>("%SaveButton").Pressed += OnSavePressed;
         GetNode<Button>("%BackButton").Pressed += OnBackPressed;
+        GetNode<Button>("%LoginButton").Pressed += OnLoginPressed;
         _isHostCheck.Toggled += OnHostToggled;
         
+        AutodartsService.Instance.LoginSuccess += OnLoginSuccess;
+        AutodartsService.Instance.LoginFailed += OnLoginFailed;
+
         OnHostToggled(config.IsHost);
+    }
+
+    private void OnLoginPressed()
+    {
+        string user = _usernameInput.Text;
+        string pass = _passwordInput.Text;
+
+        if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(pass))
+        {
+            if (_authStatusLabel != null) _authStatusLabel.Text = "Enter credentials";
+            return;
+        }
+
+        if (_authStatusLabel != null) _authStatusLabel.Text = "Authenticating...";
+        AutodartsService.Instance.Login(user, pass);
+    }
+
+    private void OnLoginSuccess(string token)
+    {
+        GlobalConfig.Instance.AutodartsToken = token;
+        if (_authStatusLabel != null) 
+        {
+            _authStatusLabel.Text = "Login successful!";
+            _authStatusLabel.Modulate = Colors.Green;
+        }
+    }
+
+    private void OnLoginFailed(string error)
+    {
+        if (_authStatusLabel != null)
+        {
+            _authStatusLabel.Text = "Login failed: " + error;
+            _authStatusLabel.Modulate = Colors.Red;
+        }
     }
 
     private void OnHostToggled(bool isHost)
