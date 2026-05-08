@@ -21,21 +21,24 @@ public partial class MatchManager : Node
     private int _dartsThrownThisRound = 0;
     private int _roundNumber = 1;
     private GameRules _rules;
-
-    public override void _EnterTree()
-    {
-        GD.Print("MatchManager: _EnterTree");
-    }
-
     private bool _initialized = false;
+
+    public override void _Ready()
+    {
+        GD.Print("MatchManager: _Ready");
+        GlobalConfig.Instance.CurrentMatchManager = this;
+    }
 
     public override void _Process(double delta)
     {
         if (!_initialized)
         {
-            _initialized = true;
-            GD.Print("MatchManager: Initializing via _Process");
-            DeferredStart();
+            if (GlobalConfig.Instance != null)
+            {
+                _initialized = true;
+                GD.Print("MatchManager: Initializing match via _Process...");
+                DeferredStart();
+            }
         }
     }
 
@@ -50,6 +53,9 @@ public partial class MatchManager : Node
             GD.PrintErr("MatchManager: GlobalConfig.Instance is NULL!");
             return;
         }
+
+        if (Multiplayer.MultiplayerPeer == null || Multiplayer.IsServer())
+        {
             List<string> players = new List<string> { config.AutodartsUsername ?? "Player 1" };
             if (Multiplayer.MultiplayerPeer != null)
             {
@@ -94,6 +100,7 @@ public partial class MatchManager : Node
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void SyncStartMatch(string type, string[] playerNames)
     {
+        GD.Print("MatchManager: SyncStartMatch received from server");
         _players.Clear();
         for (int i = 0; i < playerNames.Length; i++)
         {
@@ -127,7 +134,6 @@ public partial class MatchManager : Node
         var ui = GlobalConfig.Instance.CurrentUI;
         if (ui == null)
         {
-            // Try searching the tree if reference is not yet set
             ui = GetTree().Root.FindChild("GameUI", true, false) as GameUI;
         }
 
@@ -145,12 +151,7 @@ public partial class MatchManager : Node
             }
             ui.SetActivePlayer(_players[_currentPlayerIdx].Id);
         }
-        else
-        {
-            GD.PrintErr("MatchManager: Failed to find GameUI for update!");
-        }
 
-        // Also emit signals for anyone else listening
         foreach (var p in _players)
         {
             EmitSignal(SignalName.ScoreUpdated, p.Id, p.Score);
@@ -164,7 +165,7 @@ public partial class MatchManager : Node
         {
             return activePeerId == peerId;
         }
-        return true; // Fallback for local play
+        return true; // Fallback
     }
 
     public void ProcessHit(GranBoardCodes code)
@@ -176,7 +177,6 @@ public partial class MatchManager : Node
             return;
         }
         
-        // Handle Button press to end turn
         if (code == GranBoardCodes.BUTTON)
         {
             if (_dartsThrownThisRound > 0)
@@ -184,14 +184,9 @@ public partial class MatchManager : Node
                 GD.Print("MatchManager: Button pressed, ending turn");
                 NextTurn();
             }
-            else
-            {
-                GD.Print("MatchManager: Button pressed but no darts thrown, ignoring");
-            }
             return;
         }
 
-        // Only accept 3 darts per round
         if (_dartsThrownThisRound >= 3) 
         {
             GD.Print("MatchManager: Already thrown 3 darts, ignoring hit until button press");
@@ -207,16 +202,10 @@ public partial class MatchManager : Node
         _dartsThrownThisRound++;
         GD.Print($"MatchManager: Dart {_dartsThrownThisRound}, result: {dartDisplay} ({message})");
         
-        // Direct UI update to ensure visibility
         if (GlobalConfig.Instance.CurrentUI != null)
         {
-            GD.Print($"MatchManager: Calling UI to set dart result and update score");
             GlobalConfig.Instance.CurrentUI.SetDartResult(_dartsThrownThisRound, dartDisplay);
             GlobalConfig.Instance.CurrentUI.UpdateScore(currentPlayer.Id, currentPlayer.Score);
-        }
-        else
-        {
-            GD.PrintErr("MatchManager: CurrentUI is null during hit processing!");
         }
 
         EmitSignal(SignalName.DartThrown, _dartsThrownThisRound, dartDisplay);
@@ -225,13 +214,13 @@ public partial class MatchManager : Node
         if (_rules.IsFinished(_players, out Player winner))
         {
             EmitSignal(SignalName.GameFinished, winner.Name);
-            _rules = null; // Stop processing
+            GlobalConfig.Instance.CurrentUI?.ShowWinner(winner.Name);
+            _rules = null;
             return;
         }
 
         if (!valid)
         {
-            // Bust logic: stop accepting darts for this round
             _dartsThrownThisRound = 3; 
         }
     }
@@ -251,7 +240,6 @@ public partial class MatchManager : Node
         EmitSignal(SignalName.PlayerTurnChanged, _players[_currentPlayerIdx].Id);
         GlobalConfig.Instance.CurrentUI?.SetActivePlayer(_players[_currentPlayerIdx].Id);
         
-        // Reset dart display for new round
         for (int i = 1; i <= 3; i++)
         {
             EmitSignal(SignalName.DartThrown, i, "-");

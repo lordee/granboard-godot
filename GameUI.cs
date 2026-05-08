@@ -7,6 +7,7 @@ public partial class GameUI : Control
     private VBoxContainer _playerList;
     private Label _roundLabel;
     private Label _activePlayerLabel;
+    private Label _activeThrowerLabel;
     private Label _bigScoreLabel;
     private Label[] _dartLabels = new Label[3];
     private Label _statusLabel;
@@ -17,12 +18,13 @@ public partial class GameUI : Control
 
     public override void _Ready()
     {
-        GD.Print("GameUI: _Ready");
         GlobalConfig.Instance.CurrentUI = this;
         _playerList = GetNode<VBoxContainer>("%PlayerList");
         _roundLabel = GetNodeOrNull<Label>("%RoundLabel");
         _activePlayerLabel = GetNodeOrNull<Label>("%ActivePlayerLabel");
+        _activeThrowerLabel = GetNodeOrNull<Label>("%ActiveThrowerLabel");
         _bigScoreLabel = GetNodeOrNull<Label>("%BigScoreLabel");
+
         _dartLabels[0] = GetNode<Label>("%Dart1");
         _dartLabels[1] = GetNode<Label>("%Dart2");
         _dartLabels[2] = GetNode<Label>("%Dart3");
@@ -82,9 +84,11 @@ public partial class GameUI : Control
     {
         GD.Print($"UI: Setting active player to {playerId}");
         _activePlayerId = playerId;
-        if (playerId >= 0 && playerId < _playerNames.Count && _activePlayerLabel != null)
+        if (playerId >= 0 && playerId < _playerNames.Count)
         {
-            _activePlayerLabel.Text = _playerNames[playerId].ToUpper();
+            string name = _playerNames[playerId].ToUpper();
+            if (_activePlayerLabel != null) _activePlayerLabel.Text = name;
+            if (_activeThrowerLabel != null) _activeThrowerLabel.Text = $"THROWER: {name}";
         }
 
         foreach (var kvp in _playerPanels)

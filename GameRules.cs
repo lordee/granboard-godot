@@ -33,11 +33,11 @@ public class ZeroOneRules : GameRules
         if (player.Score - points < 0 || player.Score - points == 1)
         {
             message = "BUST!";
-            return false; // Turn should end or just ignore points? Usually turn ends.
+            return false;
         }
         
         player.Score -= points;
-        message = $"{points}";
+        message = code.ToString();
         return true;
     }
 
@@ -87,23 +87,12 @@ public class CricketRules : GameRules
         int overflow = newHits - 3;
         if (overflow > 0)
         {
-            // Check if all other players have this target closed
-            // If not, add points to player score
-            // Wait, standard Cricket points are added to the thrower if others haven't closed? 
-            // Or added to others? There are different variations. 
-            // Standard "Point Cricket": points are added to YOUR score if YOU closed it and OTHERS haven't.
-            // But usually the goal is highest score? No, goal is to close all and have HIGHEST score.
-            // Actually, in some variations, lowest score wins. 
-            // We'll go with: Points added to your score if you are closed and others are not.
-            
-            // For now let's just track hits to keep it simple, adding points if possible.
-            // (Simplified version for now)
             player.Score += overflow * val;
-            message = $"Closed {val}!" + (overflow > 0 ? $" +{overflow * val} pts" : "");
+            message = code.ToString();
         }
         else
         {
-            message = $"{mult} hits on {val}";
+            message = code.ToString();
         }
         
         return true;
