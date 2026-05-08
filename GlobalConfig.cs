@@ -15,6 +15,10 @@ public partial class GlobalConfig : Node
     public string ServerIp { get; set; } = "127.0.0.1";
     public int ServerPort { get; set; } = 25400;
 
+    public Dartboard CurrentDartboard { get; set; }
+    public MatchManager CurrentMatchManager { get; set; }
+    public GameUI CurrentUI { get; set; }
+
     public override void _Ready()
     {
         Instance = this;

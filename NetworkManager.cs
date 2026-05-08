@@ -51,7 +51,18 @@ public partial class NetworkManager : Node
     {
         if (Multiplayer.IsServer())
         {
-            Rpc(nameof(SyncHit), codeInt);
+            long senderId = Multiplayer.GetRemoteSenderId();
+            if (senderId == 0) senderId = 1; // Local call from server
+
+            var matchManager = GlobalConfig.Instance.CurrentMatchManager;
+            if (matchManager != null && matchManager.IsValidThrower(senderId))
+            {
+                Rpc(nameof(SyncHit), codeInt);
+            }
+            else
+            {
+                GD.Print($"Ignored hit from peer {senderId} (not their turn)");
+            }
         }
     }
 
@@ -59,10 +70,8 @@ public partial class NetworkManager : Node
     public void SyncHit(int codeInt)
     {
         var code = (GranBoardCodes)codeInt;
-        // Search in the tree for the nodes
-        var root = GetTree().Root;
-        var matchManager = root.FindChild("MatchManager", true, false) as MatchManager;
-        var dartboard = root.FindChild("Dartboard", true, false) as Dartboard;
+        var dartboard = GlobalConfig.Instance.CurrentDartboard;
+        var matchManager = GlobalConfig.Instance.CurrentMatchManager;
         
         dartboard?.Highlight(code);
         matchManager?.ProcessHit(code);

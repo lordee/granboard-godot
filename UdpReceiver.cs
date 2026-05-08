@@ -15,35 +15,25 @@ public partial class UdpReceiver : Node
 
     public override void _Ready()
     {
+        GD.Print("UdpReceiver: _Ready started");
         InitializeMapping();
         _dartboard = GetParent().GetNodeOrNull<Dartboard>("Dartboard");
         _matchManager = GetParent().GetNodeOrNull<MatchManager>("MatchManager");
-        _ui = GetParent().GetNode<GameUI>("%GameUI");
+        _ui = GetParent().GetNodeOrNull<GameUI>("%GameUI");
 
         if (_dartboard == null) _dartboard = GetNodeOrNull<Dartboard>("Dartboard");
         if (_matchManager == null) _matchManager = GetNodeOrNull<MatchManager>("MatchManager");
 
-        // Start the match if we are host or local
-        var config = GlobalConfig.Instance;
-        if (_matchManager != null && config != null)
+        GD.Print($"UdpReceiver: Found dartboard: {_dartboard != null}, matchManager: {_matchManager != null}, ui: {_ui != null}");
+
+        // MatchManager will handle its own start via DeferredStart
+        if (_matchManager != null && _ui != null)
         {
             _matchManager.ScoreUpdated += _ui.UpdateScore;
             _matchManager.PlayerTurnChanged += _ui.SetActivePlayer;
+            _matchManager.RoundChanged += _ui.SetRound;
             _matchManager.DartThrown += _ui.SetDartResult;
             _matchManager.GameFinished += _ui.ShowWinner;
-
-            if (Multiplayer.MultiplayerPeer == null || Multiplayer.IsServer())
-            {
-                List<string> players = new List<string> { config.AutodartsUsername ?? "Player 1" };
-                if (Multiplayer.MultiplayerPeer != null)
-                {
-                    foreach (var id in Multiplayer.GetPeers())
-                    {
-                        players.Add($"Peer {id}");
-                    }
-                }
-                _matchManager.StartMatch(config.GameType, players);
-            }
         }
 
 
@@ -82,6 +72,17 @@ public partial class UdpReceiver : Node
             if (_codeToEnum.TryGetValue(data, out GranBoardCodes code))
             {
                 GD.Print($"Received: {code}");
+                
+                // Safety check: Only process local hits if it's our turn 
+                // (or if we are playing solo/locally)
+                if (Multiplayer.MultiplayerPeer != null && _matchManager != null)
+                {
+                    // For now, we assume Peer 1 is the first player, etc.
+                    // A better way is to check the player name or a mapping.
+                    // For this simple implementation, we'll allow all hits to be sent to the server,
+                    // and the server will decide if it's valid.
+                }
+
                 if (Multiplayer.MultiplayerPeer == null)
                 {
                     _dartboard?.Highlight(code);
@@ -89,6 +90,7 @@ public partial class UdpReceiver : Node
                 }
                 else
                 {
+                    // Always send to server (peer 1)
                     if (Multiplayer.IsServer())
                     {
                         NetworkManager.Instance.SendHit((int)code);

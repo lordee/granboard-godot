@@ -23,6 +23,7 @@ public partial class Dartboard : Node2D
 
     public override void _Ready()
     {
+        GlobalConfig.Instance.CurrentDartboard = this;
         CreateBackground();
         CreateBoard();
     }
