@@ -17,18 +17,18 @@ public partial class UdpReceiver : Node
         _dartboard = GetParent().GetNodeOrNull<Dartboard>("Dartboard");
         if (_dartboard == null)
         {
-            // Try as child if not sibling
             _dartboard = GetNodeOrNull<Dartboard>("Dartboard");
         }
 
-        Error err = _udp.Bind(1234);
+        int port = GlobalConfig.Instance?.UdpPort ?? 1234;
+        Error err = _udp.Bind(port);
         if (err == Error.Ok)
         {
-            GD.Print("Listening for UDP packets on port 1234...");
+            GD.Print($"Listening for UDP packets on port {port}...");
         }
         else
         {
-            GD.Print($"Failed to bind to port 1234. Error code: {err}");
+            GD.Print($"Failed to bind to port {port}. Error code: {err}");
         }
     }
 

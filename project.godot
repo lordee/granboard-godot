@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="granboard-godot"
-run/main_scene="res://main.tscn"
+run/main_scene="res://Menu.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GlobalConfig="*res://GlobalConfig.cs"
 
 [dotnet]
 
