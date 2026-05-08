@@ -22,6 +22,11 @@ public partial class MatchManager : Node
     private int _roundNumber = 1;
     private GameRules _rules;
 
+    public override void _EnterTree()
+    {
+        GD.Print("MatchManager: _EnterTree");
+    }
+
     private bool _initialized = false;
 
     public override void _Process(double delta)
