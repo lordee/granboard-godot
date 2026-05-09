@@ -60,6 +60,19 @@ layout_mode = 2
 text = "Lobby"
 horizontal_alignment = 1
 
+[node name="HostNameBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection/HostNameBox"]
+layout_mode = 2
+text = "My Name:"
+
+[node name="MyNameInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection/HostNameBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Your display name"
+
 [node name="ConnectButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection" unique_id=1248665880]
 unique_name_in_owner = true
 layout_mode = 2
@@ -83,6 +96,11 @@ text = "Add"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
+
+[node name="RemovePlayerButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Remove Selected Player"
 
 [node name="HSeparator3" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=139682455]
 layout_mode = 2

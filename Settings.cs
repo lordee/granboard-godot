@@ -3,6 +3,7 @@ using System;
 
 public partial class Settings : Control
 {
+    private LineEdit _displayNameInput;
     private LineEdit _usernameInput;
     private LineEdit _passwordInput;
     private SpinBox _udpPortInput;
@@ -14,6 +15,7 @@ public partial class Settings : Control
 
     public override void _Ready()
     {
+        _displayNameInput = GetNode<LineEdit>("%DisplayNameInput");
         _usernameInput = GetNode<LineEdit>("%UsernameInput");
         _passwordInput = GetNode<LineEdit>("%PasswordInput");
         _udpPortInput = GetNode<SpinBox>("%UdpPortInput");
@@ -24,6 +26,7 @@ public partial class Settings : Control
 
         // Load current config
         var config = GlobalConfig.Instance;
+        _displayNameInput.Text = config.DisplayName;
         _usernameInput.Text = config.AutodartsUsername;
         _passwordInput.Text = config.AutodartsPassword;
         _udpPortInput.Value = config.UdpPort;
@@ -84,6 +87,7 @@ public partial class Settings : Control
     private void OnSavePressed()
     {
         var config = GlobalConfig.Instance;
+        config.DisplayName = _displayNameInput.Text;
         config.AutodartsUsername = _usernameInput.Text;
         config.AutodartsPassword = _passwordInput.Text;
         config.UdpPort = (int)_udpPortInput.Value;

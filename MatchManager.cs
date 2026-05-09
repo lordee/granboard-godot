@@ -57,7 +57,7 @@ public partial class MatchManager : Node
 
         if (Multiplayer.MultiplayerPeer == null || Multiplayer.IsServer())
         {
-            List<string> players = new List<string> { config.AutodartsUsername ?? "Player 1" };
+            List<string> players = new List<string> { config.DisplayName ?? config.AutodartsUsername ?? "Player 1" };
             players.AddRange(config.LocalPlayers);
             
             StartMatch(config.GameType ?? "501", players);

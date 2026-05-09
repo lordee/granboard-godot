@@ -9,6 +9,7 @@ public partial class GlobalConfig : Node
     public string AutodartsUsername { get; set; }
     public string AutodartsPassword { get; set; }
     public string AutodartsToken { get; set; }
+    public string DisplayName { get; set; } = "Player";
     public string GameType { get; set; } = "501";
     public int UdpPort { get; set; } = 1234;
     
