@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c8n6u4j7y7j7"]
+[gd_scene format=3 uid="uid://discw2tkesjgp"]
 
-[ext_resource type="Script" path="res://Menu.cs" id="1_menu"]
+[ext_resource type="Script" uid="uid://d4bl6mi2pbmc4" path="res://Menu.cs" id="1_menu"]
 
-[node name="Menu" type="Control"]
+[node name="Menu" type="Control" unique_id=734983889]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1607620184]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.129412, 0.14902, 0.192157, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=3643558]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,84 +28,98 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=164789316]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1363689929]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1765314164]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2071009957]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "GranBoard to Autodarts"
+text = "GranBoard to Godot"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1715528314]
 layout_mode = 2
 
-[node name="LobbySection" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="LobbySection" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1263222702]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection"]
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection" unique_id=1411476246]
 layout_mode = 2
 text = "Lobby"
 horizontal_alignment = 1
 
-[node name="ConnectButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection"]
+[node name="ConnectButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection" unique_id=1248665880]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Connect / Host"
 
-[node name="PlayerList" type="ItemList" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection"]
+[node name="AddPlayerBox" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection"]
+layout_mode = 2
+
+[node name="NewPlayerName" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection/AddPlayerBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "New local player..."
+
+[node name="AddPlayerButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection/AddPlayerBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add"
+
+[node name="PlayerList" type="ItemList" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LobbySection" unique_id=2049207833]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
-[node name="HSeparator3" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HSeparator3" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=139682455]
 layout_mode = 2
 
-[node name="ConfigSection" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="ConfigSection" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=328419139]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ConfigSection"]
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ConfigSection" unique_id=715958510]
 layout_mode = 2
 text = "Game Selection"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ConfigSection"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ConfigSection" unique_id=2125478877]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ConfigSection/HBoxContainer"]
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ConfigSection/HBoxContainer" unique_id=1696966768]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Game Type:"
 
-[node name="GameTypeSelect" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ConfigSection/HBoxContainer"]
+[node name="GameTypeSelect" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ConfigSection/HBoxContainer" unique_id=443201800]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1078377862]
 layout_mode = 2
 
-[node name="StartButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="StartButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=943593656]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Start Game"
 
-[node name="SettingsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="SettingsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2051436409]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Configuration"

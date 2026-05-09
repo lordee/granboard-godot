@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class GlobalConfig : Node
 {
@@ -14,6 +15,7 @@ public partial class GlobalConfig : Node
     public bool IsHost { get; set; } = true;
     public string ServerIp { get; set; } = "127.0.0.1";
     public int ServerPort { get; set; } = 25400;
+    public List<string> LocalPlayers { get; } = new List<string>();
 
     public Dartboard CurrentDartboard { get; set; }
     public MatchManager CurrentMatchManager { get; set; }

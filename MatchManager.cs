@@ -58,13 +58,8 @@ public partial class MatchManager : Node
         if (Multiplayer.MultiplayerPeer == null || Multiplayer.IsServer())
         {
             List<string> players = new List<string> { config.AutodartsUsername ?? "Player 1" };
-            if (Multiplayer.MultiplayerPeer != null)
-            {
-                foreach (var id in Multiplayer.GetPeers())
-                {
-                    players.Add($"Peer {id}");
-                }
-            }
+            players.AddRange(config.LocalPlayers);
+            
             StartMatch(config.GameType ?? "501", players);
         }
     }
@@ -77,22 +72,35 @@ public partial class MatchManager : Node
         _players.Clear();
         _playerToPeerMap.Clear();
         
-        for (int i = 0; i < playerNames.Count; i++)
-        {
-            _players.Add(new Player(i, playerNames[i]));
-        }
-
+        // This method is called with a flat list of names on the server.
+        // We need to rebuild the playerToPeerMap based on the lobby.
         if (Multiplayer.MultiplayerPeer != null && Multiplayer.IsServer())
         {
-            GD.Print("MatchManager: Server-side match start, syncing to peers");
-            _playerToPeerMap[0] = 1; // Host
-            var peers = Multiplayer.GetPeers();
-            for (int i = 0; i < peers.Length && i + 1 < _players.Count; i++)
+            var aggregatedNames = new List<string>();
+            int playerIdx = 0;
+            
+            // Iterate lobby players to maintain peer ordering
+            foreach (var peerId in NetworkManager.Instance.LobbyPlayers.Keys)
             {
-                _playerToPeerMap[i + 1] = peers[i];
+                var names = NetworkManager.Instance.LobbyPlayers[peerId];
+                foreach (var name in names)
+                {
+                    _players.Add(new Player(playerIdx, name));
+                    _playerToPeerMap[playerIdx] = peerId;
+                    aggregatedNames.Add(name);
+                    playerIdx++;
+                }
             }
             
-            Rpc(nameof(SyncStartMatch), type, playerNames.ToArray());
+            Rpc(nameof(SyncStartMatch), type, aggregatedNames.ToArray());
+        }
+        else
+        {
+            // Local play
+            for (int i = 0; i < playerNames.Count; i++)
+            {
+                _players.Add(new Player(i, playerNames[i]));
+            }
         }
         
         LocalStartMatch(type);

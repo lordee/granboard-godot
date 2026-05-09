@@ -1,11 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://b8y2n1j4m8k7p"]
+[gd_scene format=3 uid="uid://3l3m1bssmm5k"]
 
-[ext_resource type="Script" path="res://GameUI.cs" id="1_ui"]
+[ext_resource type="Script" uid="uid://bqct8av0vrqvs" path="res://GameUI.cs" id="1_ui"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0.0705882, 0.0705882, 0.0705882, 0.588235)
 
-[node name="GameUI" type="Control"]
+[node name="GameUI" type="Control" unique_id=1790152486]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +15,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_ui")
 
-[node name="BackgroundPanel" type="Panel" parent="."]
+[node name="BackgroundPanel" type="Panel" parent="." unique_id=2119852969]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +25,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=298917773]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,94 +37,101 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1173343489]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=89917303]
 layout_mode = 2
 
-[node name="RoundLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar"]
+[node name="RoundLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1809824270]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "ROUND 1"
 
-[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/TopBar"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ActivePlayerLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar"]
+[node name="ActivePlayerLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar" unique_id=925642594]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 32
 text = "PLAYER NAME"
 horizontal_alignment = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-
-[node name="PlayerList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-unique_name_in_owner = true
+[node name="Spacer3" type="Control" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1749828654]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MainDisplay" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="ActiveThrowerLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MainDisplay"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-text = "WAITING..."
-horizontal_alignment = 1
-
-[node name="BigScoreLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MainDisplay"]
+[node name="BigScoreLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar" unique_id=554137878]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 120
 text = "501"
 horizontal_alignment = 1
 
-[node name="RoundInfo" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1259349299]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PlayerList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1981810323]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=93846981]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1965027274]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RoundInfo" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=433643340]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RoundInfo"]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RoundInfo" unique_id=265235032]
 layout_mode = 2
 text = "THROWS"
 horizontal_alignment = 1
 
-[node name="Dart1" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RoundInfo"]
+[node name="Dart1" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RoundInfo" unique_id=2016036228]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "-"
 horizontal_alignment = 1
 
-[node name="Dart2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RoundInfo"]
+[node name="Dart2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RoundInfo" unique_id=1887477096]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "-"
 horizontal_alignment = 1
 
-[node name="Dart3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RoundInfo"]
+[node name="Dart3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RoundInfo" unique_id=721718052]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "-"
 horizontal_alignment = 1
 
-[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="BottomBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=86203977]
+layout_mode = 2
+
+[node name="ActiveThrowerLabel" type="Label" parent="MarginContainer/VBoxContainer/BottomBar" unique_id=1110051292]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "WAITING..."
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer/BottomBar" unique_id=1745866504]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
