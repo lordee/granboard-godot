@@ -26,6 +26,19 @@ public partial class Dartboard : Node2D
         GlobalConfig.Instance.CurrentDartboard = this;
         CreateBackground();
         CreateBoard();
+        GetViewport().SizeChanged += OnViewportSizeChanged;
+        CallDeferred(nameof(OnViewportSizeChanged));
+    }
+
+    private void OnViewportSizeChanged()
+    {
+        Vector2 viewportSize = GetViewportRect().Size;
+        Position = viewportSize / 2;
+        
+        // Scale to fit screen (with 10% margin)
+        float boardSize = (R_DOUBLE_END + 80f) * 2f;
+        float scale = (Mathf.Min(viewportSize.X, viewportSize.Y) * 0.9f) / boardSize;
+        Scale = new Vector2(scale, scale);
     }
 
     private void CreateBackground()

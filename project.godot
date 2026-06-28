@@ -12,14 +12,14 @@ config_version=5
 
 config/name="granboard-godot"
 run/main_scene="res://Menu.tscn"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 GlobalConfig="*res://GlobalConfig.cs"
+NetdartsService="*res://NetdartsService.cs"
 NetworkManager="*res://NetworkManager.cs"
-AutodartsService="*res://AutodartsService.cs"
 
 [dotnet]
 

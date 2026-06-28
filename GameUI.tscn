@@ -75,10 +75,15 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="PlayerList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1981810323]
+[node name="PlayerListScroll" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PlayerListScroll" unique_id=1981810323]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=93846981]
 layout_mode = 2

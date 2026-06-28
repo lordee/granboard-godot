@@ -13,8 +13,15 @@ public partial class GameUI : Control
     private Label _statusLabel;
     private Dictionary<int, Label> _playerScoreLabels = new Dictionary<int, Label>();
     private Dictionary<int, PanelContainer> _playerPanels = new Dictionary<int, PanelContainer>();
+    private Dictionary<int, Dictionary<int, Label>> _playerCricketLabels = new Dictionary<int, Dictionary<int, Label>>();
     private List<string> _playerNames = new List<string>();
     private int _activePlayerId = -1;
+    private Label _celebrationLabel;
+    private Timer _celebrationTimer;
+    private HBoxContainer _cricketContainer;
+    private bool _isCricket = false;
+
+    private readonly int[] _cricketNumbers = { 20, 19, 18, 17, 16, 15, 25 };
 
     public override void _Ready()
     {
@@ -29,6 +36,34 @@ public partial class GameUI : Control
         _dartLabels[1] = GetNode<Label>("%Dart2");
         _dartLabels[2] = GetNode<Label>("%Dart3");
         _statusLabel = GetNode<Label>("%StatusLabel");
+
+        _celebrationLabel = new Label();
+        _celebrationLabel.HorizontalAlignment = HorizontalAlignment.Center;
+        _celebrationLabel.VerticalAlignment = VerticalAlignment.Center;
+        _celebrationLabel.AddThemeFontSizeOverride("font_size", 64);
+        _celebrationLabel.AddThemeColorOverride("font_outline_color", Colors.Black);
+        _celebrationLabel.AddThemeConstantOverride("outline_size", 12);
+        _celebrationLabel.SetAnchorsAndOffsetsPreset(LayoutPreset.Center);
+        _celebrationLabel.Hide();
+        AddChild(_celebrationLabel);
+
+        _celebrationTimer = new Timer();
+        _celebrationTimer.OneShot = true;
+        _celebrationTimer.WaitTime = 2.5f;
+        _celebrationTimer.Timeout += () => _celebrationLabel.Hide();
+        AddChild(_celebrationTimer);
+
+        _cricketContainer = new HBoxContainer();
+        _cricketContainer.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        _cricketContainer.SizeFlagsVertical = SizeFlags.ExpandFill;
+        _cricketContainer.Alignment = BoxContainer.AlignmentMode.Center;
+        _cricketContainer.Hide();
+        
+        // Find the HBoxContainer that contains PlayerList and RoundInfo
+        var hbox = GetNode<HBoxContainer>("MarginContainer/VBoxContainer/HBoxContainer");
+        // Insert cricket container in the middle
+        hbox.AddChild(_cricketContainer);
+        hbox.MoveChild(_cricketContainer, 1);
     }
 
     public void SetupPlayers(List<string> names)
@@ -36,8 +71,21 @@ public partial class GameUI : Control
         GD.Print($"UI: Setting up {names.Count} players");
         _playerNames = new List<string>(names);
         foreach (Node child in _playerList.GetChildren()) child.QueueFree();
+        foreach (Node child in _cricketContainer.GetChildren()) child.QueueFree();
+        
         _playerScoreLabels.Clear();
         _playerPanels.Clear();
+        _playerCricketLabels.Clear();
+
+        _isCricket = GlobalConfig.Instance.GameType == "Cricket";
+        _cricketContainer.Visible = _isCricket;
+        var dartboard = GlobalConfig.Instance.CurrentDartboard as Node2D;
+        if (dartboard != null) dartboard.Visible = !_isCricket;
+
+        if (_isCricket)
+        {
+            SetupCricketUI(names);
+        }
 
         for (int i = 0; i < names.Count; i++)
         {
@@ -63,6 +111,112 @@ public partial class GameUI : Control
             _playerList.AddChild(panel);
             _playerScoreLabels[i] = scoreLabel;
             _playerPanels[i] = panel;
+        }
+    }
+
+    private void SetupCricketUI(List<string> names)
+    {
+        // Header column with numbers
+        var labelCol = new VBoxContainer();
+        labelCol.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        _cricketContainer.AddChild(labelCol);
+        
+        var spacer = new Control();
+        spacer.CustomMinimumSize = new Vector2(0, 30);
+        labelCol.AddChild(spacer);
+
+        foreach (var num in _cricketNumbers)
+        {
+            var l = new Label();
+            l.Text = num == 25 ? "BULL" : num.ToString();
+            l.HorizontalAlignment = HorizontalAlignment.Center;
+            l.AddThemeFontSizeOverride("font_size", 32);
+            l.SizeFlagsVertical = SizeFlags.ExpandFill;
+            labelCol.AddChild(l);
+        }
+
+        // Columns for each player
+        for (int pIdx = 0; pIdx < names.Count; pIdx++)
+        {
+            var pCol = new VBoxContainer();
+            pCol.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+            _cricketContainer.AddChild(pCol);
+
+            var nameLabel = new Label();
+            nameLabel.Text = names[pIdx];
+            nameLabel.HorizontalAlignment = HorizontalAlignment.Center;
+            nameLabel.ClipText = true;
+            pCol.AddChild(nameLabel);
+
+            _playerCricketLabels[pIdx] = new Dictionary<int, Label>();
+
+            foreach (var num in _cricketNumbers)
+            {
+                var l = new Label();
+                l.Text = "0";
+                l.HorizontalAlignment = HorizontalAlignment.Center;
+                l.AddThemeFontSizeOverride("font_size", 32);
+                l.SizeFlagsVertical = SizeFlags.ExpandFill;
+                pCol.AddChild(l);
+                _playerCricketLabels[pIdx][num] = l;
+                UpdateCricketLabel(pIdx, num, 0);
+            }
+        }
+    }
+
+    public void UpdateCricketScore(int playerId, int number, int hits)
+    {
+        if (_playerCricketLabels.ContainsKey(playerId) && _playerCricketLabels[playerId].ContainsKey(number))
+        {
+            UpdateCricketLabel(playerId, number, hits);
+        }
+    }
+
+    private void UpdateCricketLabel(int playerId, int number, int hits)
+    {
+        // First update the specific label's text so we can check it
+        var targetLabel = _playerCricketLabels[playerId][number];
+        if (hits == 0) targetLabel.Text = "0";
+        else if (hits == 1) targetLabel.Text = "/";
+        else if (hits == 2) targetLabel.Text = "X";
+        else targetLabel.Text = "ⓧ";
+
+        // Now check all players for this number to see if it's closed by everyone
+        int closedCount = 0;
+        foreach (var pDict in _playerCricketLabels.Values)
+        {
+            if (pDict.ContainsKey(number) && pDict[number].Text == "ⓧ")
+            {
+                closedCount++;
+            }
+        }
+
+        bool isFullyClosed = closedCount >= 2 && closedCount == _playerNames.Count;
+        // The requirement says "2 or more players have 3 hits and have closed the number"
+        // In darts, a number is "closed" globally when everyone has hit it.
+        // I will follow the user's specific "2 or more" instruction for the color change.
+        bool shouldShowGlobalClosed = closedCount >= 2;
+
+        foreach (var pDict in _playerCricketLabels.Values)
+        {
+            if (pDict.ContainsKey(number))
+            {
+                var label = pDict[number];
+                string txt = label.Text;
+
+                if (txt == "0")
+                {
+                    label.Modulate = shouldShowGlobalClosed ? new Color(0.3f, 0.1f, 0.1f) : new Color(0.4f, 0.4f, 0.4f);
+                }
+                else if (txt == "/" || txt == "X")
+                {
+                    label.Modulate = shouldShowGlobalClosed ? new Color(0.8f, 0.4f, 0.4f) : Colors.White;
+                }
+                else // ⓧ
+                {
+                    label.Modulate = shouldShowGlobalClosed ? Colors.Red : Colors.Green;
+                }
+            }
         }
     }
 
@@ -147,5 +301,19 @@ public partial class GameUI : Control
             _statusLabel.Text = text;
             _statusLabel.AddThemeColorOverride("font_color", Colors.White);
         }
+    }
+
+    public void ShowCelebration(string text)
+    {
+        _celebrationLabel.Text = text;
+        _celebrationLabel.Show();
+        _celebrationTimer.Start();
+        
+        // Simple scale effect
+        var tween = CreateTween();
+        _celebrationLabel.Scale = new Vector2(0.5f, 0.5f);
+        _celebrationLabel.PivotOffset = _celebrationLabel.Size / 2;
+        tween.TweenProperty(_celebrationLabel, "scale", new Vector2(1.2f, 1.2f), 0.2f).SetTrans(Tween.TransitionType.Back);
+        tween.TweenProperty(_celebrationLabel, "scale", new Vector2(1.0f, 1.0f), 0.1f);
     }
 }

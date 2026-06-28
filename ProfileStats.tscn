@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://b8y2n1j4m8k7q"]
+
+[ext_resource type="Script" path="res://ProfileStats.cs" id="1_stats"]
+
+[node name="ProfileStats" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_stats")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.129412, 0.14902, 0.192157, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HBoxHeader" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ProfileNameLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Profile Statistics"
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Back"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContent" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+
+[node name="VBoxSummary" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContent"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SummaryTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Overview"
+
+[node name="GridStats" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 2
+
+[node name="GamesPlayedLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridStats"]
+layout_mode = 2
+text = "Games Played:"
+[node name="GamesPlayedValue" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="WinsLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridStats"]
+layout_mode = 2
+text = "Wins / Losses:"
+[node name="WinLossValue" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0 / 0"
+
+[node name="AbandonedLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridStats"]
+layout_mode = 2
+text = "Abandoned:"
+[node name="AbandonedValue" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary"]
+layout_mode = 2
+
+[node name="X01Title" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "x01 Stats"
+
+[node name="GridX01" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 2
+
+[node name="AvgScoreLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridX01"]
+layout_mode = 2
+text = "Avg Round Score:"
+[node name="AvgScoreValue" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridX01"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0.0"
+
+[node name="CricketTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Cricket Stats"
+
+[node name="GridCricket" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 2
+
+[node name="MPRLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridCricket"]
+layout_mode = 2
+text = "Avg MPR:"
+[node name="MPRValue" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxSummary/GridCricket"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0.0"
+
+[node name="VBoxHistory" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="HistoryTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxHistory"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Match History"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxHistory"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HistoryList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContent/VBoxHistory/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5

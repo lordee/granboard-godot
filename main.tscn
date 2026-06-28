@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://Dartboard.cs" id="2_dart"]
 [ext_resource type="Script" path="res://MatchManager.cs" id="3_match"]
 [ext_resource type="PackedScene" uid="uid://b8y2n1j4m8k7p" path="res://GameUI.tscn" id="4_ui"]
+[ext_resource type="PackedScene" uid="uid://dp6yq1w8x2v4j" path="res://PauseMenu.tscn" id="5_pause"]
 
 [node name="Main" type="Node2D"]
 
@@ -20,4 +21,7 @@ script = ExtResource("3_match")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="GameUI" parent="CanvasLayer" instance=ExtResource("4_ui")]
+unique_name_in_owner = true
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("5_pause")]
 unique_name_in_owner = true

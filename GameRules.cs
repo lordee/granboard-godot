@@ -87,6 +87,11 @@ public class CricketRules : GameRules
         int newHits = currentHits + mult;
         player.CricketHits[val] = System.Math.Min(newHits, 3);
 
+        if (GlobalConfig.Instance.CurrentUI != null)
+        {
+            GlobalConfig.Instance.CurrentUI.UpdateCricketScore(player.Id, val, player.CricketHits[val]);
+        }
+
         int overflow = newHits - 3;
         if (overflow > 0)
         {

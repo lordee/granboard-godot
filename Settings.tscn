@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.129412, 0.14902, 0.192157, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,85 +28,62 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+[node name="CenterContainer" type="CenterContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="ScrollContainer/CenterContainer"]
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/CenterContainer/PanelContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Configuration"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="AutodartsLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="NetdartsLabel" type="Label" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "Player Configuration"
+text = "Netdarts Global Settings"
 horizontal_alignment = 1
 
-[node name="DisplayNameInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="ServerUrlInput" type="LineEdit" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-placeholder_text = "Default Display Name"
+placeholder_text = "Server URL (e.g. https://login.netdarts.io)"
 
-[node name="UsernameInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-placeholder_text = "Username"
-
-[node name="PasswordInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-placeholder_text = "Password"
-secret = true
-
-[node name="HBoxAuth" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="LoginButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxAuth"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Login to Autodarts"
-
-[node name="AuthStatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxAuth"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-text = "Not logged in"
-horizontal_alignment = 1
-
-[node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="NetworkingLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="NetworkingLabel" type="Label" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Networking"
 horizontal_alignment = 1
 
-[node name="HBoxUdp" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxUdp" type="HBoxContainer" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxUdp"]
+[node name="Label" type="Label" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxUdp"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Local UDP Port:"
 
-[node name="UdpPortInput" type="SpinBox" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxUdp"]
+[node name="UdpPortInput" type="SpinBox" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxUdp"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -114,36 +91,36 @@ min_value = 1.0
 max_value = 65535.0
 value = 1234.0
 
-[node name="IsHostCheck" type="CheckBox" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="IsHostCheck" type="CheckBox" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Host Multiplayer Session"
 
-[node name="HBoxIp" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxIp" type="HBoxContainer" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxIp"]
+[node name="Label" type="Label" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxIp"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Server IP:"
 
-[node name="ServerIpInput" type="LineEdit" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxIp"]
+[node name="ServerIpInput" type="LineEdit" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxIp"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "127.0.0.1"
 placeholder_text = "127.0.0.1"
 
-[node name="HBoxPort" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxPort" type="HBoxContainer" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxPort"]
+[node name="Label" type="Label" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxPort"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Server Port:"
 
-[node name="ServerPortInput" type="SpinBox" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxPort"]
+[node name="ServerPortInput" type="SpinBox" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxPort"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -151,20 +128,62 @@ min_value = 1024.0
 max_value = 65535.0
 value = 25400.0
 
-[node name="HSeparator3" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="HBoxButtons" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="ProfilesLabel" type="Label" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Profile Management"
+horizontal_alignment = 1
+
+[node name="ProfileList" type="ItemList" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="HBoxAddProfile" type="HBoxContainer" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="NewProfileName" type="LineEdit" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxAddProfile"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "New Profile Name"
+
+[node name="AddProfileButton" type="Button" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxAddProfile"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add"
+
+[node name="RemoveProfileButton" type="Button" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Remove Selected Profile"
+
+[node name="EditProfileButton" type="Button" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit Profile / Login"
+
+[node name="ViewStatsButton" type="Button" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "View Profile Statistics"
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxButtons" type="HBoxContainer" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxButtons"]
+[node name="BackButton" type="Button" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxButtons"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Back"
 
-[node name="SaveButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxButtons"]
+[node name="SaveButton" type="Button" parent="ScrollContainer/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxButtons"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
